@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useRef } from 'react';
+import { Suspense, useEffect, useState, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { EmergencyResponse } from '@/components/EmergencyResponse';
 import { LanguageSelector } from '@/components/LanguageSelector';
@@ -11,7 +11,7 @@ import { EmergencyCardModal } from '@/components/EmergencyCardModal';
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? '';
 const CORRIDOR_ID = 'a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11';
 
-export default function QRPage() {
+function QRPageContent() {
   const searchParams = useSearchParams();
   const [language, setLanguage] = useState<'en' | 'ta' | 'hi'>('en');
   const [dispatchData, setDispatchData] = useState<any>(null);
@@ -293,5 +293,19 @@ export default function QRPage() {
         />
       )}
     </div>
+  );
+}
+
+export default function QRPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-background">
+          <div className="spinner w-10 h-10" />
+        </div>
+      }
+    >
+      <QRPageContent />
+    </Suspense>
   );
 }
