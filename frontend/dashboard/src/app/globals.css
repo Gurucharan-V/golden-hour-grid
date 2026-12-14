@@ -1,0 +1,218 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #__next {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* MapLibre GL styles */
+.maplibregl-map {
+  font-family: 'Inter', system-ui, sans-serif !important;
+}
+
+.maplibregl-popup-content {
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+}
+
+.maplibregl-popup-close-button {
+  font-size: 18px;
+  padding: 4px 8px;
+  color: #666;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: #000;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F5F5F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CCCCCC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #999999;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #0066CC;
+  outline-offset: 2px;
+}
+
+/* Button styles */
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply btn bg-primary text-white hover:bg-primary-dark;
+}
+
+.btn-secondary {
+  @apply btn bg-secondary text-white hover:bg-black;
+}
+
+.btn-outline {
+  @apply btn border-2 border-primary text-primary hover:bg-primary hover:text-white;
+}
+
+.btn-ghost {
+  @apply btn text-primary hover:bg-primary/10;
+}
+
+.btn-danger {
+  @apply btn bg-danger text-white hover:bg-red-700;
+}
+
+/* Input styles */
+.input {
+  @apply w-full px-4 py-2 border border-border rounded-lg bg-white text-text placeholder-textMuted focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+}
+
+.input-sm {
+  @apply px-3 py-1.5 text-sm;
+}
+
+.input-lg {
+  @apply px-4 py-3 text-lg;
+}
+
+/* Card styles */
+.card {
+  @apply bg-white border border-border rounded-xl shadow-sm;
+}
+
+.card-header {
+  @apply px-6 py-4 border-b border-border;
+}
+
+.card-body {
+  @apply p-6;
+}
+
+.card-footer {
+  @apply px-6 py-4 border-t border-border bg-surface rounded-b-xl;
+}
+
+/* Badge styles */
+.badge {
+  @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+}
+
+.badge-success {
+  @apply badge bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply badge bg-amber-100 text-amber-800;
+}
+
+.badge-danger {
+  @apply badge bg-red-100 text-red-800;
+}
+
+.badge-info {
+  @apply badge bg-blue-100 text-blue-800;
+}
+
+/* Slider styles */
+.slider {
+  @apply w-full h-2 bg-surface rounded-lg appearance-none cursor-pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  @apply appearance-none w-5 h-5 bg-primary rounded-full shadow-md transition-transform;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  @apply scale-110;
+}
+
+.slider::-moz-range-thumb {
+  @apply w-5 h-5 bg-primary rounded-full border-0 shadow-md;
+}
+
+/* Table styles */
+.table {
+  @apply w-full border-collapse;
+}
+
+.table th {
+  @apply px-4 py-3 text-left text-sm font-semibold text-textMuted border-b border-border;
+}
+
+.table td {
+  @apply px-4 py-3 text-sm text-text border-b border-border/50;
+}
+
+.table tr:hover td {
+  @apply bg-surface/50;
+}
+
+/* Legend styles */
+.legend-item {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.legend-color {
+  @apply w-4 h-4 rounded;
+}
+
+/* Loading spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-border border-t-primary;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 bg-secondary text-white text-sm rounded-lg shadow-lg pointer-events-none;
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}

@@ -1,0 +1,93 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: golden_hour_grid
+      POSTGRES_USER: ghg_user
+      POSTGRES_PASSWORD: ghg_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infra/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ghg_user -d golden_hour_grid"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  osrm:
+    image: ghcr.io/project-osrm/osrm-backend:latest
+    volumes:
+      - ./data/osrm:/data
+    ports:
+      - "5000:5000"
+    command: >
+      bash -c "osrm-routed --algorithm mld /data/tamil-nadu.osrm"
+    deploy:
+      resources:
+        limits:
+          memory: 4G
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgresql://ghg_user:ghg_pass@postgres:5432/golden_hour_grid
+      OSRM_URL: http://osrm:5000
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      osrm:
+        condition: service_started
+    volumes:
+      - ./backend:/app
+
+  frontend-dashboard:
+    build:
+      context: ./frontend/dashboard
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+      INTERNAL_API_URL: http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/dashboard:/app
+      - /app/node_modules
+      - /app/.next
+
+  frontend-qr-pwa:
+    build:
+      context: ./frontend/qr-pwa
+      dockerfile: Dockerfile
+    environment:
+      NEXT_PUBLIC_API_URL: ""
+      INTERNAL_API_URL: http://backend:8000
+    ports:
+      - "3001:3001"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/qr-pwa:/app
+      - /app/node_modules
+      - /app/.next
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  postgres_data:
+  redis_data:
